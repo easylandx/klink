@@ -94,9 +94,9 @@ dialog li{margin:8px 0}dialog h3{margin:18px 0 6px;color:#4a3bc4;font-size:1.05r
 #q{flex:1 1 140px;min-width:0;padding:8px 14px;border-radius:99px;font-size:.9rem}
 .fl{padding:6px 12px;font-size:.82rem;font-weight:700;border-radius:99px;background:#fff;color:#5f5b7a;border:1px solid #cfc9ee}
 .fl.on{background:#e4defc;color:#4a3bc4;border-color:#a29bfe}
-#exp{width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#6c5ce7;border:1px solid #cfc9ee}
-#exp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fl:focus-visible,#exp:focus-visible{outline:3px solid #4a3bc4;outline-offset:2px}
+#exp,#sbtn{width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#6c5ce7;border:1px solid #cfc9ee}
+#exp svg,#sbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fl:focus-visible,#exp:focus-visible,#sbtn:focus-visible{outline:3px solid #4a3bc4;outline-offset:2px}
 .m[hidden],.sys[hidden]{display:none}
 .lc{display:block;margin-top:6px;padding:9px 12px;border:1px solid #cfc9ee;border-radius:12px;background:#f8f6ff;text-decoration:none!important;color:#1b1830}
 .lc:first-child{margin-top:0}
@@ -120,11 +120,30 @@ h1 b{font-size:1.6rem}h1 a{gap:6px}.brand h1 a{gap:6px}
 .tools{gap:5px}
 #share,#shareMail,#info,#uilang{width:34px;height:34px}
 #info{font-size:20px}
-#chat{height:calc(100dvh - 175px)}
 .credit{margin:auto auto 0;width:100%;padding-top:14px;border-top:0;font-size:.85rem}
 .mb{display:none}
 }
 @media(max-width:350px){.elx{display:none}}
+
+/* chat uses the whole page scroll; bar and composer float */
+body{min-height:100dvh;display:flex;flex-direction:column}
+main{width:100%;margin:0 auto;flex:1}
+body.inchat main{display:flex;flex-direction:column;gap:12px}
+body.inchat{padding-bottom:0}
+body.inchat .credit{display:none}
+#chat{height:auto;min-height:0;overflow:visible;background:none;border:0;border-radius:0;flex:1}
+#stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:20;background:#fff;border:1px solid #ded9f3;border-radius:16px;box-shadow:0 4px 14px rgba(40,30,100,.1)}
+#bar{border-bottom:0;padding:8px 12px;gap:8px}
+#bar h2{font-size:1.05rem}
+#sbtn.on{background:#e4defc;border-color:#a29bfe}
+#tools2{border-top:1px solid #ded9f3;border-bottom:0;padding:8px 12px;border-radius:0 0 16px 16px}
+#tools2[hidden]{display:none}
+#stat{padding-left:2px}
+#msgs{overflow:visible;padding:6px 0 14px;background:none;flex:1}
+#bot{position:sticky;bottom:0;z-index:20;border:1px solid #ded9f3;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -4px 14px rgba(40,30,100,.08);padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#txt{overflow-y:auto;scrollbar-width:thin}
+#dz{position:fixed;inset:10px;border-radius:20px}
+@media(max-width:600px){body.inchat{padding-left:14px;padding-right:14px;padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -145,10 +164,9 @@ h1 b{font-size:1.6rem}h1 a{gap:6px}.brand h1 a{gap:6px}
 </section>
 
 <section id="chat" class="card" aria-label="Chat">
-<div id="bar"><a href="#" id="back" data-ui="back">← All chats</a><h2 id="ctitle">Klink</h2></div>
+<div id="stick"><div id="bar"><a href="#" id="back" data-ui="back">← All chats</a><h2 id="ctitle">Klink</h2><button type="button" id="sbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" id="exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></button></div><div id="tools2" hidden><input id="q" type="search" data-ph="searchPh" aria-label="Search" autocomplete="off"><button type="button" class="fl on" data-f="all" data-ui="fAll">All</button><button type="button" class="fl" data-f="link" data-ui="fLinks">Links</button><button type="button" class="fl" data-f="img" data-ui="fPhotos">Photos</button></div></div>
 <div id="stat" role="status"></div>
 <div id="dz" data-ui="dropT"></div>
-<div id="tools2"><input id="q" type="search" data-ph="searchPh" aria-label="Search" autocomplete="off"><button type="button" class="fl on" data-f="all" data-ui="fAll">All</button><button type="button" class="fl" data-f="link" data-ui="fLinks">Links</button><button type="button" class="fl" data-f="img" data-ui="fPhotos">Photos</button><button type="button" id="exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></button></div>
 <div id="msgs" aria-live="polite"></div>
 <div id="bot">
 <button id="att" type="button" aria-label="Photo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button>
@@ -231,6 +249,7 @@ function applyLang() {
   $("shareMail").title = $("shareMail").ariaLabel = tr("mailT");
   $("txt").placeholder = tr("msgPh");
   $("exp").title = $("exp").ariaLabel = tr("exportT");
+  $("sbtn").title = $("sbtn").ariaLabel = tr("searchPh");
   if (!WORKER) { $("warn").hidden = false; $("warn").textContent = tr("setup"); }
   drawList();
 }
@@ -305,6 +324,8 @@ function refilter() {
   if (!shown && ($("q").value.trim() || filt !== "all") && box.querySelector(".m")) { const n = document.createElement("div"); n.className = "none"; n.textContent = tr("nothing"); box.append(n); }
 }
 $("q").oninput = refilter;
+function resetFind() { $("tools2").hidden = true; $("sbtn").classList.remove("on"); $("q").value = ""; filt = "all"; document.querySelectorAll(".fl").forEach(x => x.classList.toggle("on", x.dataset.f === "all")); }
+$("sbtn").onclick = () => { const open = $("tools2").hidden; if (open) { $("tools2").hidden = false; $("sbtn").classList.add("on"); $("q").focus(); } else { resetFind(); refilter(); } };
 document.querySelectorAll(".fl").forEach(b => b.onclick = () => { filt = b.dataset.f; document.querySelectorAll(".fl").forEach(x => x.classList.toggle("on", x === b)); refilter(); });
 $("exp").onclick = () => {
   if (!cur || !cur.log.length) return;
@@ -323,7 +344,7 @@ function when(ts) {
   return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString([], { day: "numeric", month: "short" }) + " " + t;
 }
 function add(p, k) {
-  const box = $("msgs"), near = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+  const box = $("msgs"), de = document.documentElement, near = innerHeight + scrollY >= de.scrollHeight - 160, t0 = Date.now();
   const el = document.createElement("div");
   if (p.t === "meta") {
     el.className = "sys"; el.textContent = `${p.n} ${tr("made")} “${p.title}”`; if (cur) cur.log.push(p);
@@ -333,7 +354,7 @@ function add(p, k) {
   } else {
     const mine = p.c === cid; el.className = "m" + (mine ? " me" : "");
     if (!mine) { const w = document.createElement("span"); w.className = "who"; w.textContent = p.n; el.append(w); }
-    if (p.t === "img") { const i = document.createElement("img"); i.src = p.i; i.alt = ""; i.onclick = () => { $("lbimg").src = p.i; $("lb").showModal(); }; el.append(i); }
+    if (p.t === "img") { const i = document.createElement("img"); i.src = p.i; i.alt = ""; i.onclick = () => { $("lbimg").src = p.i; $("lb").showModal(); }; i.onload = () => { if (Date.now() - t0 < 4000 && (near || p.c === cid)) scrollTo(0, de.scrollHeight); }; el.append(i); }
     const urls = p.x ? p.x.match(URLRE) || [] : [];
     el.dataset.k = p.t === "img" ? "img" : urls.length ? "link" : "text";
     el.dataset.s = ((p.x || "") + " " + (p.n || "")).toLowerCase();
@@ -345,7 +366,7 @@ function add(p, k) {
   }
   box.append(el);
   el.hidden = !passes(el);
-  if (near || p.c === cid) box.scrollTop = box.scrollHeight;
+  if (near || p.c === cid) scrollTo(0, de.scrollHeight);
 }
 async function poll() {
   const c = cur; if (!c) return;
@@ -379,7 +400,7 @@ async function route() {
   if (!r) { r = { id, key, title: "" }; saveRooms([r, ...rs]); }
   const c = await mkctx(id, key);
   if (location.hash !== `#r=${id}.${key}`) return;
-  cur = c; c.log = []; unread = 0; filt = "all"; $("q").value = ""; document.querySelectorAll(".fl").forEach(x => x.classList.toggle("on", x.dataset.f === "all"));
+  cur = c; c.log = []; unread = 0; resetFind(); scrollTo(0, 0);
   $("msgs").innerHTML = ""; $("ctitle").textContent = r.title || "Klink"; status("");
   document.body.classList.add("inchat"); $("share").hidden = $("shareMail").hidden = false;
   poll();
@@ -401,7 +422,7 @@ async function sendText() {
   $("txt").value = ""; grow();
   if (!(await submit({ t: "text", x }))) { $("txt").value = x; grow(); }
 }
-const grow = () => { const t = $("txt"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 120) + "px"; };
+const grow = () => { const t = $("txt"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + (t.offsetHeight - t.clientHeight), 120) + "px"; };
 $("txt").oninput = grow;
 $("txt").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendText(); } };
 $("send").onclick = sendText;
