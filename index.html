@@ -144,6 +144,20 @@ body.inchat .credit{display:none}
 #txt{overflow-y:auto;scrollbar-width:thin}
 #dz{position:fixed;inset:10px;border-radius:20px}
 @media(max-width:600px){body.inchat{padding-left:14px;padding-right:14px;padding-bottom:0}}
+
+/* logo waving its arms: shown while someone is typing */
+#walk{position:absolute;left:12px;bottom:calc(100% + 8px);display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:2px 12px 2px 6px;background:#fff;border:1px solid #ded9f3;border-radius:999px;box-shadow:0 2px 8px rgba(40,30,100,.1);font-size:.8rem;font-weight:600;color:#4a3bc4;pointer-events:none}
+#walk[hidden]{display:none}
+#walk svg{width:30px;height:30px;flex:none;overflow:visible}
+#walk #wl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#walk #wl:empty{display:none}
+#walk #wl:empty+i{display:none}
+#walk .ar{transform-box:view-box;transform-origin:82px 70px}
+#walk .la{animation:wla .8s ease-in-out infinite}
+#walk .ra{animation:wra .8s ease-in-out infinite}
+@keyframes wla{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(42deg)}}
+@keyframes wra{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-42deg)}}
+@media(prefers-reduced-motion:reduce){#walk .la,#walk .ra{animation:none}}
 </style>
 </head>
 <body>
@@ -169,6 +183,7 @@ body.inchat .credit{display:none}
 <div id="dz" data-ui="dropT"></div>
 <div id="msgs" aria-live="polite"></div>
 <div id="bot">
+<div id="walk" hidden aria-hidden="true"><svg viewBox="0 0 165 165"><g fill="#4a3bc4" stroke="#4a3bc4" stroke-width="17" stroke-linecap="round" fill-rule="nonzero"><path d="M82 98L46 138M82 98L118 138M82 70V98" fill="none"/><g class="ar la"><path d="M82 70L24 84" fill="none"/></g><g class="ar ra"><path d="M82 70L140 84" fill="none"/></g><circle cx="82" cy="46" r="22" stroke="none"/></g></svg><span id="wl"></span><i></i></div>
 <button id="att" type="button" aria-label="Photo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button>
 <textarea id="txt" rows="1" data-ph="msgPh"></textarea>
 <button id="send" type="button" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
@@ -196,11 +211,11 @@ en:`<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="t
 const UI = {
 en:{credit:'<span class="mb">Made by </span><a href="https://easylandx.github.io" target="_blank" rel="noopener">easylandx</a>',tag:"Private chats by link",dropT:"Drop images to send",onlyImg:"Only images can be sent.",searchPh:"Search this chat…",fAll:"All",fLinks:"Links",fPhotos:"Photos",exportT:"Download chat as text",exported:"Chat downloaded.",nothing:"Nothing found.",photo:"[photo]",newChat:"New chat",chatName:"Chat name",chatPh:"Family, Friends, Us two…",yourName:"Your name",create:"Create chat",mine:"Your chats",none:"No chats yet. Create one, or open an invite link.",back:"← All chats",msgPh:"Write a message",joinAsk:"What name should people see?",cont:"Continue",close:"Close",
 notfound:"This chat was not found. Check the link.",denied:"This link does not match the chat.",offline:"No connection. Retrying…",fail:"Could not send. Try again.",invite:"Invite link copied. Send it only to people you want in.",inviteTxt:"Join our chat on Klink",
-need:"Enter a chat name and your name.",made:"created the chat",remove:"Remove from list",switchTo:"Cambiar a español",setup:"Setup needed: put your Worker URL in the WORKER constant in this file (see worker.js).",helpT:"How Klink works",waT:"Share via WhatsApp",appT:"Share Klink via WhatsApp",appTxt:"Try Klink: private chats by link",mailT:"Share via email",mailSub:"Join our chat on Klink",
+need:"Enter a chat name and your name.",made:"created the chat",remove:"Remove from list",switchTo:"Cambiar a español",setup:"Setup needed: put your Worker URL in the WORKER constant in this file (see worker.js).",helpT:"How Klink works",waT:"Share via WhatsApp",typ1:"is typing…",typN:"are typing…",appT:"Share Klink via WhatsApp",appTxt:"Try Klink: private chats by link",mailT:"Share via email",mailSub:"Join our chat on Klink",
 help:["Create a chat and send the invite link to the people you authorize, by any means.","Anyone with the full link can read and write. Without the link nobody can get in, so share it only with people you trust.","Messages and photos are encrypted in your browser with a key that lives inside the link. The server never sees it and only stores unreadable data.","Keep the link saved. It is the only way back into a chat, and chats are kept for 90 days.","Works on any phone or computer with a web browser and internet."],whyT:"Why Klink instead of WhatsApp, Messenger or email?",why:["<b>No account, no phone number, no email.</b> Pick a chat name and a first name and you are in. Nobody needs to give you their number or add you as a contact.","<b>Nothing to install.</b> It opens in the browser, so it works for people who do not have (or do not want) WhatsApp or Messenger, on any phone or computer.","<b>You decide exactly who is in.</b> Only people with the link can enter. There are no contact lists, no strangers adding you to groups, and no ads.","<b>Private by design.</b> Messages and photos are encrypted in your browser and the server only stores unreadable data. Messenger and email sit on the provider\u2019s servers in readable form.","<b>Instant and without clutter.</b> A chat is a single link, with none of the subjects, CCs, spam, promotions or reply-all chaos of email, and none of the notification noise of big messaging apps.","<b>Disposable.</b> Chats disappear after 90 days, so nothing piles up in your inbox or on your phone."]},
 es:{credit:'<span class="mb">Creado por </span><a href="https://easylandx.github.io" target="_blank" rel="noopener">easylandx</a>',tag:"Chats privados por enlace",dropT:"Suelta imágenes para enviar",onlyImg:"Solo se pueden enviar imágenes.",searchPh:"Buscar en este chat…",fAll:"Todo",fLinks:"Enlaces",fPhotos:"Fotos",exportT:"Descargar chat como texto",exported:"Chat descargado.",nothing:"No se encontró nada.",photo:"[foto]",newChat:"Nuevo chat",chatName:"Nombre del chat",chatPh:"Familia, Amigos, Los dos…",yourName:"Tu nombre",create:"Crear chat",mine:"Tus chats",none:"Aún no hay chats. Crea uno o abre un enlace de invitación.",back:"← Todos los chats",msgPh:"Escribe un mensaje",joinAsk:"¿Qué nombre deben ver los demás?",cont:"Continuar",close:"Cerrar",
 notfound:"No se encontró este chat. Revisa el enlace.",denied:"Este enlace no corresponde al chat.",offline:"Sin conexión. Reintentando…",fail:"No se pudo enviar. Inténtalo de nuevo.",invite:"Enlace de invitación copiado. Envíalo solo a quien quieras que entre.",inviteTxt:"Únete a nuestro chat en Klink",
-need:"Escribe el nombre del chat y el tuyo.",made:"creó el chat",remove:"Quitar de la lista",switchTo:"Switch to English",setup:"Falta configurar: pon la URL de tu Worker en la constante WORKER de este archivo (mira worker.js).",helpT:"Cómo funciona Klink",waT:"Compartir por WhatsApp",appT:"Compartir Klink por WhatsApp",appTxt:"Prueba Klink: chats privados por enlace",mailT:"Compartir por correo",mailSub:"Únete a nuestro chat en Klink",
+need:"Escribe el nombre del chat y el tuyo.",made:"creó el chat",remove:"Quitar de la lista",switchTo:"Switch to English",setup:"Falta configurar: pon la URL de tu Worker en la constante WORKER de este archivo (mira worker.js).",helpT:"Cómo funciona Klink",waT:"Compartir por WhatsApp",typ1:"está escribiendo…",typN:"están escribiendo…",appT:"Compartir Klink por WhatsApp",appTxt:"Prueba Klink: chats privados por enlace",mailT:"Compartir por correo",mailSub:"Únete a nuestro chat en Klink",
 help:["Crea un chat y envía el enlace de invitación a las personas que autorices, por el medio que quieras.","Quien tenga el enlace completo puede leer y escribir. Sin el enlace nadie puede entrar, así que compártelo solo con gente de confianza.","Los mensajes y las fotos se cifran en tu navegador con una clave que va dentro del enlace. El servidor nunca la ve y solo guarda datos ilegibles.","Guarda el enlace. Es la única forma de volver a un chat, y los chats se conservan 90 días.","Funciona en cualquier móvil u ordenador con navegador e internet."],whyT:"¿Por qué Klink en lugar de WhatsApp, Messenger o el correo?",why:["<b>Sin cuenta, sin número de teléfono, sin correo.</b> Eliges el nombre del chat y tu nombre y ya estás dentro. Nadie tiene que darte su número ni agregarte como contacto.","<b>Nada que instalar.</b> Se abre en el navegador, así que sirve también a quien no tiene (o no quiere) WhatsApp o Messenger, en cualquier móvil u ordenador.","<b>Tú decides exactamente quién entra.</b> Solo entra quien tenga el enlace. No hay listas de contactos, ni desconocidos que te añadan a grupos, ni anuncios.","<b>Privado por diseño.</b> Los mensajes y las fotos se cifran en tu navegador y el servidor solo guarda datos ilegibles. En Messenger y en el correo, tus mensajes están en los servidores del proveedor y en claro.","<b>Rápido y sin ruido.</b> Un chat es un único enlace, sin asuntos, copias, spam, promociones ni el caos de «responder a todos» del correo, y sin el ruido de notificaciones de las grandes apps.","<b>Desechable.</b> Los chats desaparecen a los 90 días, así que nada se acumula en tu bandeja de entrada ni en tu móvil."]}};
 let lang = store("klink_lang") || (/^es/i.test(navigator.language) ? "es" : "en");
 const tr = k => UI[lang][k];
@@ -372,24 +387,35 @@ function add(p, k) {
 async function poll() {
   const c = cur; if (!c) return;
   try {
-    const r = await fetch(`${WORKER}/api/${c.id}/msgs?after=${encodeURIComponent(c.last)}`, { headers: { "x-auth": c.auth } });
+    const r = await fetch(`${WORKER}/api/${c.id}/msgs?after=${encodeURIComponent(c.last)}&c=${cid}`, { headers: { "x-auth": c.auth } });
     if (c !== cur) return;
     if (r.status === 404) status(tr("notfound"));
     else if (r.status === 401 || r.status === 403) status(tr("denied"));
     else if (!r.ok) status(tr("offline"));
     else {
       status("");
-      for (const m of (await r.json()).msgs) {
+      const j = await r.json();
+      for (const m of j.msgs) {
         if (m.k > c.last) c.last = m.k;
         if (c.seen.has(m.k)) continue;
         c.seen.add(m.k);
-        const p = await open(c, m); if (p && c === cur) add(p, m.k);
+        const p = await open(c, m);
+        if (!p || c !== cur) continue;
+        if (p.t === "ty") continue; // old typing signals from an earlier version
+        delete c.typers[p.c];
+        add(p, m.k);
       }
+      if (Array.isArray(j.typing)) {
+        c.tsup = true; const t = {};
+        for (const x of j.typing) { const d = await open(c, x); if (d) t[x.c] = { n: d.n, until: Date.now() + 6000 }; }
+        if (c === cur) { c.typers = t; if (j.typing.length) c.fast = Date.now() + 10000; }
+      }
+      c.ready = true; walkRender();
     }
   } catch { if (c === cur) status(tr("offline")); }
-  if (c === cur) c.timer = setTimeout(poll, document.hidden ? 20000 : 4000);
+  if (c === cur) c.timer = setTimeout(poll, document.hidden ? 20000 : Date.now() < (c.fast || 0) ? 1500 : 4000);
 }
-function leave() { if (cur) clearTimeout(cur.timer); cur = null; document.body.classList.remove("inchat"); $("share").hidden = $("shareMail").hidden = true; $("shareApp").hidden = false; document.title = "Klink: private chats by link"; }
+function leave() { if (cur) clearTimeout(cur.timer); cur = null; myTyping = 0; walkRender(); document.body.classList.remove("inchat"); $("share").hidden = $("shareMail").hidden = true; $("shareApp").hidden = false; document.title = "Klink: private chats by link"; }
 async function route() {
   const m = location.hash.match(/^#r=([\w-]{6,32})\.([\w-]{10,64})$/);
   leave();
@@ -401,7 +427,7 @@ async function route() {
   if (!r) { r = { id, key, title: "" }; saveRooms([r, ...rs]); }
   const c = await mkctx(id, key);
   if (location.hash !== `#r=${id}.${key}`) return;
-  cur = c; c.log = []; unread = 0; resetFind(); scrollTo(0, 0);
+  cur = c; c.log = []; c.typers = {}; c.ready = false; unread = 0; myTyping = 0;  resetFind(); scrollTo(0, 0);
   $("msgs").innerHTML = ""; $("ctitle").textContent = r.title || "Klink"; status("");
   document.body.classList.add("inchat"); $("share").hidden = $("shareMail").hidden = false; $("shareApp").hidden = true;
   poll();
@@ -420,11 +446,40 @@ async function submit(p) {
 }
 async function sendText() {
   const x = $("txt").value.trim(); if (!x) return;
-  $("txt").value = ""; grow();
+  $("txt").value = ""; grow(); myTyping = 0; lastPing = 0; walkRender(); tping(cur, true);
   if (!(await submit({ t: "text", x }))) { $("txt").value = x; grow(); }
 }
+let myTyping = 0, lastPing = 0, walkT = 0;
+function walkRender() {
+  const w = $("walk"); if (!w) return;
+  const now = Date.now(), names = [];
+  if (cur) for (const k in cur.typers) { if (cur.typers[k].until > now) names.push(cur.typers[k].n || "…"); else delete cur.typers[k]; }
+  const mine = cur && myTyping > now;
+  $("wl").textContent = names.length ? names.join(", ") + " " + tr(names.length > 1 ? "typN" : "typ1") : "";
+  w.hidden = !(names.length || mine);
+  clearTimeout(walkT);
+  if (!w.hidden) walkT = setTimeout(walkRender, 1000);
+}
+function iAmTyping() {
+  const c = cur; if (!c) return;
+  if (!$("txt").value.trim()) { myTyping = 0; walkRender(); return; }
+  const now = Date.now(); myTyping = now + 3000; walkRender();
+  if (now - lastPing > 5000) { lastPing = now; tping(c); }
+}
+async function seal(c, o) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  return { iv: b64(iv), ct: b64(new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, c.aes, enc.encode(JSON.stringify(o))))) };
+}
+// tells the worker (in memory only, never stored) that I am typing, or that I stopped
+async function tping(c, stop) {
+  if (!c || !c.tsup) return;
+  try {
+    const body = stop ? { c: cid, stop: 1 } : { c: cid, ...(await seal(c, { n: myName() })) };
+    fetch(`${WORKER}/api/${c.id}/typing`, { method: "POST", headers: { "x-auth": c.auth, "content-type": "application/json" }, body: JSON.stringify(body) }).catch(() => {});
+  } catch {}
+}
 const grow = () => { const t = $("txt"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + (t.offsetHeight - t.clientHeight), 120) + "px"; };
-$("txt").oninput = grow;
+$("txt").oninput = () => { grow(); iAmTyping(); };
 $("txt").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendText(); } };
 $("send").onclick = sendText;
 $("att").onclick = () => $("file").click();

@@ -1,11 +1,15 @@
 name = "klink"
 main = "worker.js"
-compatibility_date = "2025-01-01"
+compatibility_date = "2024-11-01"
+
+[[kv_namespaces]]
+binding = "KLINK"
+id = "PUT_YOUR_KV_NAMESPACE_ID_HERE"
 
 [[durable_objects.bindings]]
-name = "ROOM"
-class_name = "Room"
+name = "TYPING"
+class_name = "Typing"
 
 [[migrations]]
 tag = "v1"
-new_sqlite_classes = ["Room"]
+new_sqlite_classes = ["Typing"]
