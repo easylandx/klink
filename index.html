@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Klink: private chats by link</title>
+<meta name="description" content="Private chats by link for family, friends or two people. Messages, links and photos, no WhatsApp needed.">
+<meta name="theme-color" content="#4a3bc4">
+<link rel="canonical" href="https://easylandx.github.io/klink/">
+<meta property="og:title" content="Klink: private chats by link">
+<meta property="og:description" content="Private chats by link for family, friends or two people.">
+<meta property="og:url" content="https://easylandx.github.io/klink/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%236c5ce7'/%3E%3Cpath d='M22 24h52a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H46L30 82V68h-8a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z' fill='%23fff'/%3E%3Ccircle cx='36' cy='46' r='6' fill='%23a29bfe'/%3E%3Ccircle cx='58' cy='46' r='6' fill='%23a29bfe'/%3E%3Crect x='36' y='43' width='22' height='6' fill='%23a29bfe'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Klink">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1fb;color:#1b1830;font:16px/1.5 system-ui,sans-serif;padding:calc(32px + env(safe-area-inset-top)) 22px calc(48px + env(safe-area-inset-bottom))}
+main{max-width:760px;margin:auto;display:grid;gap:22px}
+:root{--btn:#6c5ce7;accent-color:#6c5ce7}
+h1{margin:0;font-size:2rem}h1 a{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+h1 b{font-weight:900;letter-spacing:-.5px;font-size:2.2rem;color:#4a3bc4}h1 img{width:48px;height:48px;border-radius:12px}
+input:focus,textarea:focus{outline:2px solid #4a3bc4;outline-offset:1px;border-color:#6c5ce7}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;padding:11px;border:1px solid #cfc9ee;border-radius:10px;background:#fff;color:inherit}
+button{font:inherit;font-weight:700;padding:14px;border:0;border-radius:99px;background:var(--btn);color:#fff;cursor:pointer}
+.full{width:100%;margin-top:14px}
+button.alt{background:#fff;color:#6c5ce7;border:2px solid #6c5ce7}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tools{display:flex;gap:10px;flex:none}
+.elx{display:block;flex:none;line-height:0;margin-right:-4px}.elx img{width:48px;height:48px;border-radius:12px;display:block}.brand h1{display:flex;align-items:center;line-height:1}.brand h1 a{line-height:1}
+.brand{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;min-width:0}
+.tag{margin:0;font-weight:800;color:#6c5ce7}
+@media(max-width:600px){.top{flex-wrap:wrap}.tools{order:-1;margin-left:auto}.brand{flex:1 1 100%}}
+#share,#info{width:42px;height:42px;margin:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#share{background:#6c5ce7}#share svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#info{background:#8b7cf0;color:#fff;font:700 italic 24px Georgia,serif}
+#share:focus-visible,#info:focus-visible,#uilang:focus-visible{outline:3px solid #4a3bc4;outline-offset:3px}
+#uilang{width:42px;height:42px;margin:0;padding:0;border-radius:50%;background:#fff;border:2px solid #6c5ce7;overflow:hidden;display:block;line-height:0}
+#uilang svg{width:100%;height:100%;display:block}
+.card{background:#fff;border-radius:20px;padding:20px;border:1px solid #ded9f3}
+.card h2{margin:0 0 4px;font-size:1.2rem;color:#6c5ce7}
+.warn{background:#fff4d6;border:2px solid #f5b700;border-radius:14px;padding:12px 14px;font-weight:600}
+.warn code{background:#0001;padding:1px 6px;border-radius:6px}
+#list{display:grid;gap:8px;margin-top:10px}
+.row{display:flex;gap:8px;align-items:center}
+.row a{flex:1;display:block;padding:12px 14px;border:1px solid #cfc9ee;border-radius:14px;color:inherit;text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.row a:hover{border-color:#6c5ce7;background:#ebe8fb}
+.row button{width:40px;height:40px;padding:0;background:#fff;color:#5f5b7a;border:1px solid #cfc9ee;font-size:1.1rem}
+#chat{display:none;flex-direction:column;height:calc(100dvh - 330px);min-height:380px;padding:0;overflow:hidden}
+body.inchat #chat{display:flex}body.inchat #home{display:none}
+#bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:2px solid #a29bfe}
+#bar h2{margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar a{color:#6c5ce7;font-weight:700;text-decoration:none;white-space:nowrap}
+#stat{padding:4px 16px;font-size:.85rem;font-weight:600;color:#b3261e;min-height:0}#stat:empty{display:none}
+#msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#f3f1fb}
+.m{max-width:82%;padding:8px 12px;border-radius:16px;background:#fff;border:1px solid #ded9f3;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.m.me{align-self:flex-end;background:#e4defc;border-color:#cfc5f7;color:#1b1830}
+.m .who{display:block;font-size:.78rem;font-weight:800;color:#5b4bd6}
+.m .t{display:block;font-size:.7rem;opacity:.65;text-align:right;margin-top:2px}
+.m a{color:inherit;text-decoration:underline}
+.m img{display:block;max-width:100%;max-height:300px;border-radius:10px;cursor:zoom-in}
+.sys{align-self:center;font-size:.8rem;font-weight:600;color:#5f5b7a;background:#e4defc;border-radius:99px;padding:3px 12px}
+#bot{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid #ded9f3;background:#fff}
+#txt{resize:none;max-height:120px;border-radius:20px;padding:10px 14px}
+#bot button{width:44px;height:44px;padding:0;flex:none;display:flex;align-items:center;justify-content:center}
+#bot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#att{background:#fff;color:#6c5ce7;border:2px solid #6c5ce7}
+dialog{width:min(520px,calc(100% - 32px));max-height:85vh;border:0;border-top:10px solid #6c5ce7;border-radius:16px;padding:20px;background:#fff;color:#1b1830}
+dialog::backdrop{background:rgba(30,20,70,.5)}
+dialog h2{margin-top:0;color:#6c5ce7}
+dialog li{margin:8px 0}
+#lb{width:auto;max-width:94vw;padding:10px;border-top-width:2px}#lb img{display:block;max-width:100%;max-height:78vh;margin:auto;border-radius:10px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#1b1830;color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.credit{max-width:760px;margin:36px auto 0;padding:18px 0 0;border-top:2px solid #a29bfe;text-align:center;font-size:.9rem;color:#5f5b7a;overflow-wrap:anywhere}
+.credit a{color:#6c5ce7;font-weight:700;text-decoration:none}.credit a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="brand"><a class="elx" href="https://easylandx.github.io/" aria-label="EasyLandX"><img src="data:image/jpeg;base64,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" alt="EasyLandX" width="48" height="48"></a><h1><a href="./"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%236c5ce7'/%3E%3Cpath d='M22 24h52a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H46L30 82V68h-8a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z' fill='%23fff'/%3E%3Ccircle cx='36' cy='46' r='6' fill='%23a29bfe'/%3E%3Ccircle cx='58' cy='46' r='6' fill='%23a29bfe'/%3E%3Crect x='36' y='43' width='22' height='6' fill='%23a29bfe'/%3E%3C/svg%3E" alt="" width="48" height="48"><b>Klink</b></a></h1><p class="tag" data-ui="tag">Private chats by link</p></div>
+<div class="tools"><button id="share" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button id="info" type="button" aria-haspopup="dialog">i</button><button id="uilang" type="button">ES</button></div></div>
+
+<div id="warn" class="warn" hidden></div>
+
+<section id="home">
+<div class="card">
+<h2 data-ui="newChat">New chat</h2>
+<label for="cname" data-ui="chatName">Chat name</label><input id="cname" maxlength="40" data-ph="chatPh">
+<label for="yname" data-ui="yourName">Your name</label><input id="yname" maxlength="24" autocomplete="given-name">
+<button id="create" class="full" data-ui="create">Create chat</button>
+</div>
+<div class="card" id="mine" style="margin-top:22px"><h2 data-ui="mine">Your chats</h2><div id="list"></div></div>
+</section>
+
+<section id="chat" class="card" aria-label="Chat">
+<div id="bar"><a href="#" id="back" data-ui="back">← All chats</a><h2 id="ctitle">Klink</h2></div>
+<div id="stat" role="status"></div>
+<div id="msgs" aria-live="polite"></div>
+<div id="bot">
+<button id="att" type="button" aria-label="Photo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button>
+<textarea id="txt" rows="1" data-ph="msgPh"></textarea>
+<button id="send" type="button" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+<input id="file" type="file" accept="image/*" hidden>
+</div>
+</section>
+</main>
+<footer class="credit" data-uih="credit"></footer>
+
+<dialog id="namedlg"><h2 data-ui="joinAsk">What name should people see?</h2>
+<input id="jname" maxlength="24" autocomplete="given-name"><button id="jgo" class="full" data-ui="cont">Continue</button></dialog>
+<dialog id="help"><h2 data-ui="helpT">How Klink works</h2><ol id="helpL"></ol><button id="hclose" class="full" data-ui="close">Close</button></dialog>
+<dialog id="lb"><img id="lbimg" alt=""></dialog>
+<div id="toast"></div>
+
+<script>
+/* Cloudflare Worker (see worker.js) */
+const WORKER = "https://klink.paniaguai.workers.dev";
+
+const $ = id => document.getElementById(id);
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch {} return null; };
+const FLAG = {
+es:`<svg viewBox="0 0 750 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>`,
+en:`<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="3"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/></svg>`};
+const UI = {
+en:{credit:'Made by <a href="https://easylandx.github.io" target="_blank" rel="noopener">easylandx</a>',tag:"Private chats by link",newChat:"New chat",chatName:"Chat name",chatPh:"Family, Friends, Us two…",yourName:"Your name",create:"Create chat",mine:"Your chats",none:"No chats yet. Create one, or open an invite link.",back:"← All chats",msgPh:"Write a message",joinAsk:"What name should people see?",cont:"Continue",close:"Close",
+notfound:"This chat was not found. Check the link.",denied:"This link does not match the chat.",offline:"No connection. Retrying…",fail:"Could not send. Try again.",invite:"Invite link copied. Send it only to people you want in.",inviteTxt:"Join our chat on Klink",
+need:"Enter a chat name and your name.",made:"created the chat",remove:"Remove from list",switchTo:"Cambiar a español",setup:"Setup needed: put your Worker URL in the WORKER constant in this file (see worker.js).",helpT:"How Klink works",
+help:["Create a chat and send the invite link to the people you authorize, by any means.","Anyone with the full link can read and write. Without the link nobody can get in, so share it only with people you trust.","Messages and photos are encrypted in your browser with a key that lives inside the link. The server never sees it and only stores unreadable data.","Keep the link saved. It is the only way back into a chat, and chats are kept for 90 days.","Works on any phone or computer with a web browser and internet."]},
+es:{credit:'Creado por <a href="https://easylandx.github.io" target="_blank" rel="noopener">easylandx</a>',tag:"Chats privados por enlace",newChat:"Nuevo chat",chatName:"Nombre del chat",chatPh:"Familia, Amigos, Los dos…",yourName:"Tu nombre",create:"Crear chat",mine:"Tus chats",none:"Aún no hay chats. Crea uno o abre un enlace de invitación.",back:"← Todos los chats",msgPh:"Escribe un mensaje",joinAsk:"¿Qué nombre deben ver los demás?",cont:"Continuar",close:"Cerrar",
+notfound:"No se encontró este chat. Revisa el enlace.",denied:"Este enlace no corresponde al chat.",offline:"Sin conexión. Reintentando…",fail:"No se pudo enviar. Inténtalo de nuevo.",invite:"Enlace de invitación copiado. Envíalo solo a quien quieras que entre.",inviteTxt:"Únete a nuestro chat en Klink",
+need:"Escribe el nombre del chat y el tuyo.",made:"creó el chat",remove:"Quitar de la lista",switchTo:"Switch to English",setup:"Falta configurar: pon la URL de tu Worker en la constante WORKER de este archivo (mira worker.js).",helpT:"Cómo funciona Klink",
+help:["Crea un chat y envía el enlace de invitación a las personas que autorices, por el medio que quieras.","Quien tenga el enlace completo puede leer y escribir. Sin el enlace nadie puede entrar, así que compártelo solo con gente de confianza.","Los mensajes y las fotos se cifran en tu navegador con una clave que va dentro del enlace. El servidor nunca la ve y solo guarda datos ilegibles.","Guarda el enlace. Es la única forma de volver a un chat, y los chats se conservan 90 días.","Funciona en cualquier móvil u ordenador con navegador e internet."]}};
+let lang = store("klink_lang") || (/^es/i.test(navigator.language) ? "es" : "en");
+const tr = k => UI[lang][k];
+
+/* ---------- crypto: key lives in the link, server only sees ciphertext ---------- */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const sha = async s => new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(s)));
+const hex = u => [...u].map(b => b.toString(16).padStart(2, "0")).join("");
+const b64 = u => { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const rnd = n => b64(crypto.getRandomValues(new Uint8Array(n))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+async function mkctx(id, key) {
+  return { id, key, auth: hex(await sha("a" + key)), aes: await crypto.subtle.importKey("raw", await sha("e" + key), "AES-GCM", false, ["encrypt", "decrypt"]), last: "", seen: new Set() };
+}
+async function post(c, p) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, c.aes, enc.encode(JSON.stringify(p))));
+  const r = await fetch(`${WORKER}/api/${c.id}/send`, { method: "POST", headers: { "x-auth": c.auth, "content-type": "application/json" }, body: JSON.stringify({ iv: b64(iv), ct: b64(ct) }) });
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).k;
+}
+async function open(c, m) {
+  try { return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(m.iv) }, c.aes, unb64(m.ct)))); } catch { return null; }
+}
+
+/* ---------- state ---------- */
+let cur = null, unread = 0;
+const cid = store("klink_cid") || (store("klink_cid", rnd(8)), store("klink_cid"));
+const rooms = () => { try { return JSON.parse(store("klink_rooms")) || []; } catch { return []; } };
+const saveRooms = r => store("klink_rooms", JSON.stringify(r));
+const myName = () => store("klink_name") || "";
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 3200); }
+const status = t => $("stat").textContent = t || "";
+
+/* ---------- UI language ---------- */
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-ui]").forEach(e => e.textContent = tr(e.dataset.ui));
+  document.querySelectorAll("[data-uih]").forEach(e => e.innerHTML = tr(e.dataset.uih));
+  document.querySelectorAll("[data-ph]").forEach(e => e.placeholder = tr(e.dataset.ph));
+  $("uilang").innerHTML = FLAG[lang === "es" ? "en" : "es"];
+  $("uilang").title = $("uilang").ariaLabel = tr("switchTo");
+  $("helpL").innerHTML = tr("help").map(x => `<li>${x}</li>`).join("");
+  $("share").title = $("share").ariaLabel = tr("invite").split(".")[0];
+  $("txt").placeholder = tr("msgPh");
+  if (!WORKER) { $("warn").hidden = false; $("warn").textContent = tr("setup"); }
+  drawList();
+}
+$("uilang").onclick = () => { lang = lang === "es" ? "en" : "es"; store("klink_lang", lang); applyLang(); };
+$("info").onclick = () => $("help").showModal();
+$("hclose").onclick = () => $("help").close();
+
+/* ---------- home ---------- */
+function drawList() {
+  const l = $("list"), r = rooms(); l.innerHTML = "";
+  if (!r.length) { const p = document.createElement("p"); p.textContent = tr("none"); p.style.margin = "8px 0 0"; l.append(p); return; }
+  r.forEach(x => {
+    const d = document.createElement("div"), a = document.createElement("a"), b = document.createElement("button");
+    d.className = "row"; a.href = `#r=${x.id}.${x.key}`; a.textContent = x.title || "Klink";
+    b.type = "button"; b.textContent = "×"; b.title = b.ariaLabel = tr("remove");
+    b.onclick = () => { saveRooms(rooms().filter(y => y.id !== x.id)); drawList(); };
+    d.append(a, b); l.append(d);
+  });
+}
+$("yname").value = myName();
+async function askName() {
+  if (myName()) return;
+  $("jname").value = "";
+  await new Promise(res => {
+    const go = () => { const v = $("jname").value.trim(); if (!v) return; store("klink_name", v); $("namedlg").close(); res(); };
+    $("jgo").onclick = go; $("jname").onkeydown = e => { if (e.key === "Enter") go(); };
+    $("namedlg").addEventListener("cancel", e => e.preventDefault(), { once: true });
+    $("namedlg").showModal();
+  });
+}
+$("create").onclick = async () => {
+  const title = $("cname").value.trim(), n = $("yname").value.trim();
+  if (!title || !n) return toast(tr("need"));
+  if (!WORKER) return toast(tr("setup"));
+  store("klink_name", n);
+  const id = rnd(9), key = rnd(16);
+  try {
+    const c = await mkctx(id, key);
+    await post(c, { t: "meta", title, n, c: cid, ts: Date.now() });
+  } catch { return toast(tr("fail")); }
+  saveRooms([{ id, key, title }, ...rooms()]);
+  $("cname").value = "";
+  location.hash = `r=${id}.${key}`;
+};
+
+/* ---------- chat ---------- */
+const URLRE = /(https?:\/\/[^\s<]+[^\s<.,;:!?)"'])/g;
+function linkify(el, text) {
+  text.split(URLRE).forEach((part, i) => {
+    if (i % 2) { const a = document.createElement("a"); a.href = part; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = part; el.append(a); }
+    else if (part) el.append(document.createTextNode(part));
+  });
+}
+function when(ts) {
+  const d = new Date(ts), t = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString([], { day: "numeric", month: "short" }) + " " + t;
+}
+function add(p, k) {
+  const box = $("msgs"), near = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+  const el = document.createElement("div");
+  if (p.t === "meta") {
+    el.className = "sys"; el.textContent = `${p.n} ${tr("made")} “${p.title}”`;
+    const rs = rooms(), r = rs.find(x => x.id === cur.id);
+    if (r && r.title !== p.title) { r.title = p.title; saveRooms(rs); }
+    $("ctitle").textContent = p.title; document.title = p.title + " · Klink";
+  } else {
+    const mine = p.c === cid; el.className = "m" + (mine ? " me" : "");
+    if (!mine) { const w = document.createElement("span"); w.className = "who"; w.textContent = p.n; el.append(w); }
+    if (p.t === "img") { const i = document.createElement("img"); i.src = p.i; i.alt = ""; i.onclick = () => { $("lbimg").src = p.i; $("lb").showModal(); }; el.append(i); }
+    if (p.x) { const s = document.createElement("span"); linkify(s, p.x); el.append(s); }
+    const t = document.createElement("span"); t.className = "t"; t.textContent = when(p.ts); el.append(t);
+    if (!mine && document.hidden) { unread++; document.title = `(${unread}) ${$("ctitle").textContent} · Klink`; }
+  }
+  box.append(el);
+  if (near || p.c === cid) box.scrollTop = box.scrollHeight;
+}
+async function poll() {
+  const c = cur; if (!c) return;
+  try {
+    const r = await fetch(`${WORKER}/api/${c.id}/msgs?after=${encodeURIComponent(c.last)}`, { headers: { "x-auth": c.auth } });
+    if (c !== cur) return;
+    if (r.status === 404) status(tr("notfound"));
+    else if (r.status === 401 || r.status === 403) status(tr("denied"));
+    else if (!r.ok) status(tr("offline"));
+    else {
+      status("");
+      for (const m of (await r.json()).msgs) {
+        if (m.k > c.last) c.last = m.k;
+        if (c.seen.has(m.k)) continue;
+        c.seen.add(m.k);
+        const p = await open(c, m); if (p && c === cur) add(p, m.k);
+      }
+    }
+  } catch { if (c === cur) status(tr("offline")); }
+  if (c === cur) c.timer = setTimeout(poll, document.hidden ? 20000 : 4000);
+}
+function leave() { if (cur) clearTimeout(cur.timer); cur = null; document.body.classList.remove("inchat"); $("share").hidden = true; document.title = "Klink: private chats by link"; }
+async function route() {
+  const m = location.hash.match(/^#r=([\w-]{6,32})\.([\w-]{10,64})$/);
+  leave();
+  if (!m) { drawList(); return; }
+  if (!WORKER) { toast(tr("setup")); return; }
+  await askName();
+  const [, id, key] = m;
+  const rs = rooms(); let r = rs.find(x => x.id === id);
+  if (!r) { r = { id, key, title: "" }; saveRooms([r, ...rs]); }
+  const c = await mkctx(id, key);
+  if (location.hash !== `#r=${id}.${key}`) return;
+  cur = c; unread = 0;
+  $("msgs").innerHTML = ""; $("ctitle").textContent = r.title || "Klink"; status("");
+  document.body.classList.add("inchat"); $("share").hidden = false;
+  poll();
+}
+addEventListener("hashchange", route);
+$("back").onclick = e => { e.preventDefault(); history.pushState(null, "", location.pathname + location.search); route(); };
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && cur) { unread = 0; document.title = $("ctitle").textContent + " · Klink"; clearTimeout(cur.timer); poll(); }
+});
+
+async function submit(p) {
+  const c = cur; if (!c) return false;
+  p.n = myName(); p.c = cid; p.ts = Date.now();
+  try { const k = await post(c, p); c.seen.add(k); if (c === cur) add(p, k); return true; }
+  catch { toast(tr("fail")); return false; }
+}
+async function sendText() {
+  const x = $("txt").value.trim(); if (!x) return;
+  $("txt").value = ""; grow();
+  if (!(await submit({ t: "text", x }))) { $("txt").value = x; grow(); }
+}
+const grow = () => { const t = $("txt"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 120) + "px"; };
+$("txt").oninput = grow;
+$("txt").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendText(); } };
+$("send").onclick = sendText;
+$("att").onclick = () => $("file").click();
+function shrink(f) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(f), i = new Image();
+    i.onload = () => {
+      const s = Math.min(1, 1280 / Math.max(i.width, i.height)), cv = document.createElement("canvas");
+      cv.width = Math.round(i.width * s); cv.height = Math.round(i.height * s);
+      cv.getContext("2d").drawImage(i, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); res(cv.toDataURL("image/jpeg", .8));
+    };
+    i.onerror = rej; i.src = u;
+  });
+}
+async function sendImage(f) { try { await submit({ t: "img", i: await shrink(f) }); } catch { toast(tr("fail")); } }
+$("file").onchange = async () => { const f = $("file").files[0]; $("file").value = ""; if (f) sendImage(f); };
+$("txt").addEventListener("paste", e => { const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith("image/")); if (f) { e.preventDefault(); sendImage(f); } });
+$("lb").onclick = () => $("lb").close();
+$("share").onclick = async () => {
+  const url = location.href;
+  if (navigator.share) { try { await navigator.share({ title: "Klink", text: tr("inviteTxt"), url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); toast(tr("invite")); } catch { prompt(tr("invite"), url); }
+};
+
+applyLang();
+route();
+</script>
+</body>
+</html>
