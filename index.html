@@ -173,6 +173,12 @@ body.inchat .credit{display:none}
 #wipe{width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#b3261e;border:1px solid #f0b9b5}
 #wipe svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #wipe:focus-visible{outline:3px solid #b3261e;outline-offset:2px}
+
+/* sound button */
+#snd{width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#6c5ce7;border:1px solid #cfc9ee}
+#snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#snd.off .w{display:none}#snd:not(.off) .x{display:none}#snd.off{color:#8a85a8}
+#snd:focus-visible{outline:3px solid #4a3bc4;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -193,7 +199,7 @@ body.inchat .credit{display:none}
 </section>
 
 <section id="chat" class="card" aria-label="Chat">
-<div id="stick"><div id="bar"><a href="#" id="back" data-ui="back">← All chats</a><h2 id="ctitle">Klink</h2><button type="button" id="sbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" id="exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></button><button type="button" id="wipe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div><div id="tools2" hidden><input id="q" type="search" data-ph="searchPh" aria-label="Search" autocomplete="off"><button type="button" class="fl on" data-f="all" data-ui="fAll">All</button><button type="button" class="fl" data-f="link" data-ui="fLinks">Links</button><button type="button" class="fl" data-f="img" data-ui="fPhotos">Photos</button></div></div>
+<div id="stick"><div id="bar"><a href="#" id="back" data-ui="back">← All chats</a><h2 id="ctitle">Klink</h2><button type="button" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button><button type="button" id="sbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" id="exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></button><button type="button" id="wipe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div><div id="tools2" hidden><input id="q" type="search" data-ph="searchPh" aria-label="Search" autocomplete="off"><button type="button" class="fl on" data-f="all" data-ui="fAll">All</button><button type="button" class="fl" data-f="link" data-ui="fLinks">Links</button><button type="button" class="fl" data-f="img" data-ui="fPhotos">Photos</button></div></div>
 <div id="stat" role="status"></div>
 <div id="dz" data-ui="dropT"></div>
 <div id="msgs" aria-live="polite"></div>
@@ -227,11 +233,11 @@ en:`<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="t
 const UI = {
 en:{credit:'<span class="mb">Made by </span><a href="https://easylandx.github.io" target="_blank" rel="noopener">easylandx</a>',tag:"Private chats by link",dropT:"Drop images to send",onlyImg:"Only images can be sent.",searchPh:"Search this chat…",fAll:"All",fLinks:"Links",fPhotos:"Photos",exportT:"Download chat as text",exported:"Chat downloaded.",nothing:"Nothing found.",photo:"[photo]",newChat:"New chat",chatName:"Chat name",chatPh:"Family, Friends, Us two…",yourName:"Your name",create:"Create chat",mine:"Your chats",none:"No chats yet. Create one, or open an invite link.",back:"← All chats",msgPh:"Write a message",joinAsk:"What name should people see?",cont:"Continue",close:"Close",
 notfound:"This chat was not found. Check the link.",denied:"This link does not match the chat.",offline:"No connection. Retrying…",fail:"Could not send. Try again.",invite:"Invite link copied. Send it only to people you want in.",inviteTxt:"Join our chat on Klink",
-need:"Enter a chat name and your name.",made:"created the chat",remove:"Remove from list",switchTo:"Cambiar a español",setup:"Setup needed: put your Worker URL in the WORKER constant in this file (see worker.js).",helpT:"How Klink works",waT:"Share via WhatsApp",edit:"Edit",del:"Delete",edited:"edited",opts:"Message options",editing:"Editing message",cancel:"Cancel",delConfirm:"Delete this message for everyone?",wipeT:"Delete chat for everyone",wipeConfirm:"Delete this chat for everyone? All messages are erased for everybody and the link stops working. This cannot be undone.",wiped:"Chat deleted.",gone:"This chat was deleted.",typ1:"is typing…",typN:"are typing…",appT:"Share Klink via WhatsApp",appTxt:"Try Klink: private chats by link",mailT:"Share via email",mailSub:"Join our chat on Klink",
+need:"Enter a chat name and your name.",made:"created the chat",remove:"Remove from list",switchTo:"Cambiar a español",setup:"Setup needed: put your Worker URL in the WORKER constant in this file (see worker.js).",helpT:"How Klink works",waT:"Share via WhatsApp",sndOn:"Sound on",sndOff:"Sound off",edit:"Edit",del:"Delete",edited:"edited",opts:"Message options",editing:"Editing message",cancel:"Cancel",delConfirm:"Delete this message for everyone?",wipeT:"Delete chat for everyone",wipeConfirm:"Delete this chat for everyone? All messages are erased for everybody and the link stops working. This cannot be undone.",wiped:"Chat deleted.",gone:"This chat was deleted.",typ1:"is typing…",typN:"are typing…",appT:"Share Klink via WhatsApp",appTxt:"Try Klink: private chats by link",mailT:"Share via email",mailSub:"Join our chat on Klink",
 help:["Create a chat and send the invite link to the people you authorize, by any means.","Anyone with the full link can read and write. Without the link nobody can get in, so share it only with people you trust.","Messages and photos are encrypted in your browser with a key that lives inside the link. The server never sees it and only stores unreadable data.","Keep the link saved. It is the only way back into a chat, and chats are kept for 90 days.","Works on any phone or computer with a web browser and internet."],whyT:"Why Klink instead of WhatsApp, Messenger or email?",why:["<b>No account, no phone number, no email.</b> Pick a chat name and a first name and you are in. Nobody needs to give you their number or add you as a contact.","<b>Nothing to install.</b> It opens in the browser, so it works for people who do not have (or do not want) WhatsApp or Messenger, on any phone or computer.","<b>You decide exactly who is in.</b> Only people with the link can enter. There are no contact lists, no strangers adding you to groups, and no ads.","<b>Private by design.</b> Messages and photos are encrypted in your browser and the server only stores unreadable data. Messenger and email sit on the provider\u2019s servers in readable form.","<b>Instant and without clutter.</b> A chat is a single link, with none of the subjects, CCs, spam, promotions or reply-all chaos of email, and none of the notification noise of big messaging apps.","<b>Disposable.</b> Chats disappear after 90 days, so nothing piles up in your inbox or on your phone."]},
 es:{credit:'<span class="mb">Creado por </span><a href="https://easylandx.github.io" target="_blank" rel="noopener">easylandx</a>',tag:"Chats privados por enlace",dropT:"Suelta imágenes para enviar",onlyImg:"Solo se pueden enviar imágenes.",searchPh:"Buscar en este chat…",fAll:"Todo",fLinks:"Enlaces",fPhotos:"Fotos",exportT:"Descargar chat como texto",exported:"Chat descargado.",nothing:"No se encontró nada.",photo:"[foto]",newChat:"Nuevo chat",chatName:"Nombre del chat",chatPh:"Familia, Amigos, Los dos…",yourName:"Tu nombre",create:"Crear chat",mine:"Tus chats",none:"Aún no hay chats. Crea uno o abre un enlace de invitación.",back:"← Todos los chats",msgPh:"Escribe un mensaje",joinAsk:"¿Qué nombre deben ver los demás?",cont:"Continuar",close:"Cerrar",
 notfound:"No se encontró este chat. Revisa el enlace.",denied:"Este enlace no corresponde al chat.",offline:"Sin conexión. Reintentando…",fail:"No se pudo enviar. Inténtalo de nuevo.",invite:"Enlace de invitación copiado. Envíalo solo a quien quieras que entre.",inviteTxt:"Únete a nuestro chat en Klink",
-need:"Escribe el nombre del chat y el tuyo.",made:"creó el chat",remove:"Quitar de la lista",switchTo:"Switch to English",setup:"Falta configurar: pon la URL de tu Worker en la constante WORKER de este archivo (mira worker.js).",helpT:"Cómo funciona Klink",waT:"Compartir por WhatsApp",edit:"Editar",del:"Eliminar",edited:"editado",opts:"Opciones del mensaje",editing:"Editando mensaje",cancel:"Cancelar",delConfirm:"¿Eliminar este mensaje para todos?",wipeT:"Eliminar chat para todos",wipeConfirm:"¿Eliminar este chat para todos? Se borran todos los mensajes para todo el mundo y el enlace deja de funcionar. No se puede deshacer.",wiped:"Chat eliminado.",gone:"Este chat fue eliminado.",typ1:"está escribiendo…",typN:"están escribiendo…",appT:"Compartir Klink por WhatsApp",appTxt:"Prueba Klink: chats privados por enlace",mailT:"Compartir por correo",mailSub:"Únete a nuestro chat en Klink",
+need:"Escribe el nombre del chat y el tuyo.",made:"creó el chat",remove:"Quitar de la lista",switchTo:"Switch to English",setup:"Falta configurar: pon la URL de tu Worker en la constante WORKER de este archivo (mira worker.js).",helpT:"Cómo funciona Klink",waT:"Compartir por WhatsApp",sndOn:"Sonido activado",sndOff:"Sonido desactivado",edit:"Editar",del:"Eliminar",edited:"editado",opts:"Opciones del mensaje",editing:"Editando mensaje",cancel:"Cancelar",delConfirm:"¿Eliminar este mensaje para todos?",wipeT:"Eliminar chat para todos",wipeConfirm:"¿Eliminar este chat para todos? Se borran todos los mensajes para todo el mundo y el enlace deja de funcionar. No se puede deshacer.",wiped:"Chat eliminado.",gone:"Este chat fue eliminado.",typ1:"está escribiendo…",typN:"están escribiendo…",appT:"Compartir Klink por WhatsApp",appTxt:"Prueba Klink: chats privados por enlace",mailT:"Compartir por correo",mailSub:"Únete a nuestro chat en Klink",
 help:["Crea un chat y envía el enlace de invitación a las personas que autorices, por el medio que quieras.","Quien tenga el enlace completo puede leer y escribir. Sin el enlace nadie puede entrar, así que compártelo solo con gente de confianza.","Los mensajes y las fotos se cifran en tu navegador con una clave que va dentro del enlace. El servidor nunca la ve y solo guarda datos ilegibles.","Guarda el enlace. Es la única forma de volver a un chat, y los chats se conservan 90 días.","Funciona en cualquier móvil u ordenador con navegador e internet."],whyT:"¿Por qué Klink en lugar de WhatsApp, Messenger o el correo?",why:["<b>Sin cuenta, sin número de teléfono, sin correo.</b> Eliges el nombre del chat y tu nombre y ya estás dentro. Nadie tiene que darte su número ni agregarte como contacto.","<b>Nada que instalar.</b> Se abre en el navegador, así que sirve también a quien no tiene (o no quiere) WhatsApp o Messenger, en cualquier móvil u ordenador.","<b>Tú decides exactamente quién entra.</b> Solo entra quien tenga el enlace. No hay listas de contactos, ni desconocidos que te añadan a grupos, ni anuncios.","<b>Privado por diseño.</b> Los mensajes y las fotos se cifran en tu navegador y el servidor solo guarda datos ilegibles. En Messenger y en el correo, tus mensajes están en los servidores del proveedor y en claro.","<b>Rápido y sin ruido.</b> Un chat es un único enlace, sin asuntos, copias, spam, promociones ni el caos de «responder a todos» del correo, y sin el ruido de notificaciones de las grandes apps.","<b>Desechable.</b> Los chats desaparecen a los 90 días, así que nada se acumula en tu bandeja de entrada ni en tu móvil."]}};
 let lang = store("klink_lang") || (/^es/i.test(navigator.language) ? "es" : "en");
 const tr = k => UI[lang][k];
@@ -280,6 +286,7 @@ function applyLang() {
   $("shareMail").title = $("shareMail").ariaLabel = tr("mailT");
   $("shareApp").title = $("shareApp").ariaLabel = tr("appT");
   $("wipe").title = $("wipe").ariaLabel = tr("wipeT");
+  sndUI();
   $("edx").textContent = tr("cancel"); $("edl").textContent = tr("editing");
   $("txt").placeholder = tr("msgPh");
   $("exp").title = $("exp").ariaLabel = tr("exportT");
@@ -430,6 +437,28 @@ function toggleActs(el, p) {
   mk(tr("del"), "dg", () => delMsg(el.dataset.mk));
   el.append(a);
 }
+/* ---------- subtle "klink" sound, a different one for each sender ---------- */
+let actx = null, lastK = 0;
+const SCALE = [659.25, 739.99, 830.61, 987.77, 1108.73, 1318.51, 1479.98, 1661.22];
+const sndOn = () => store("klink_snd") !== "0";
+const ac = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch {} return actx; };
+["pointerdown", "keydown", "touchstart"].forEach(t => addEventListener(t, () => { if (sndOn()) ac(); }, { passive: true })); // browsers only allow sound after a tap or key
+function hashStr(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function klink(id) {
+  if (!sndOn()) return;
+  const now = Date.now(); if (now - lastK < 120) return; lastK = now;
+  const a = ac(); if (!a || a.state !== "running") return;
+  const h = hashStr(String(id || "")), f = SCALE[h % SCALE.length], iv = [1.5, 2, 1.25, 1.333][(h >>> 4) % 4], t = a.currentTime;
+  [[f, 0], [f * iv, .075]].forEach(([fr, dt]) => {
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = (h >>> 8) % 2 ? "sine" : "triangle"; o.frequency.value = fr;
+    g.gain.setValueAtTime(.0001, t + dt); g.gain.exponentialRampToValueAtTime(.06, t + dt + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dt + .35);
+    o.connect(g); g.connect(a.destination); o.start(t + dt); o.stop(t + dt + .4);
+  });
+}
+function sndUI() { const on = sndOn(); $("snd").classList.toggle("off", !on); $("snd").title = $("snd").ariaLabel = tr(on ? "sndOn" : "sndOff"); $("snd").setAttribute("aria-pressed", on); }
+$("snd").onclick = () => { store("klink_snd", sndOn() ? "0" : "1"); sndUI(); klink(cid); };
+
 let editing = null;
 function endEdit() { editing = null; $("bot").classList.remove("editing"); $("editbar").hidden = true; }
 function cancelEdit() { endEdit(); $("txt").value = ""; grow(); }
@@ -471,6 +500,7 @@ async function poll() {
         if (p.t === "edit" || p.t === "del") { applyCtl(p); continue; }
         delete c.typers[p.c];
         add(p, m.k);
+        if (c.ready && p.c !== cid && p.t !== "meta") klink(p.c);
       }
       if (Array.isArray(j.typing)) {
         c.tsup = true; const t = {};
@@ -509,7 +539,7 @@ document.addEventListener("visibilitychange", () => {
 async function submit(p) {
   const c = cur; if (!c) return false;
   p.n = myName(); p.c = cid; p.ts = Date.now();
-  try { const k = await post(c, p); c.seen.add(k); if (c === cur) { if (p.t === "edit" || p.t === "del") applyCtl(p); else add(p, k); } return true; }
+  try { const k = await post(c, p); c.seen.add(k); if (c === cur) { if (p.t === "edit" || p.t === "del") applyCtl(p); else { add(p, k); klink(cid); } } return true; }
   catch (e) { if (String(e && e.message) === "410") goneChat(c); else toast(tr("fail")); return false; }
 }
 async function sendText() {
