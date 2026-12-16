@@ -518,9 +518,12 @@ const openLink = href => { const a = document.createElement("a"); a.href = href;
 const inviteWarn = () => toast(tr("invite").split(".").slice(1).join(".").trim() || tr("invite"));
 // opens WhatsApp straight away: app scheme on phones, WhatsApp Web on computers (no wa.me landing page)
 const openWhatsApp = text => {
-  const q = encodeURIComponent(text);
-  const touch = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
-  if (touch) location.href = "whatsapp://send?text=" + q;
+  const q = encodeURIComponent(text), ua = navigator.userAgent;
+  const android = /Android/i.test(ua);
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  const web = "https://wa.me/?text=" + q;
+  if (android) location.href = "intent://send?text=" + q + "#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"; // straight into the app, wa.me only if it is not installed
+  else if (ios) { const a = document.createElement("a"); a.href = web; document.body.appendChild(a); a.click(); a.remove(); } // universal link: the app opens with no "open in WhatsApp?" prompt
   else openLink("https://web.whatsapp.com/send?text=" + q);
 };
 const APP_URL = "https://easylandx.github.io/klink/";
