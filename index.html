@@ -49,7 +49,7 @@ button.alt{background:#fff;color:#6c5ce7;border:2px solid #6c5ce7}
 .tag{margin:0;font-weight:800;color:#6c5ce7}
 @media(max-width:600px){.top{flex-wrap:wrap}.tools{order:-1;margin-left:auto}.brand{flex:1 1 100%}}
 #share,#info{width:42px;height:42px;margin:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
-#share{background:#6c5ce7}#share svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#share[hidden]{display:none}#share{background:#6c5ce7}#share svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #info{background:#8b7cf0;color:#fff;font:700 italic 24px Georgia,serif}
 #share:focus-visible,#info:focus-visible,#uilang:focus-visible{outline:3px solid #4a3bc4;outline-offset:3px}
 #uilang{width:42px;height:42px;margin:0;padding:0;border-radius:50%;background:#fff;border:2px solid #6c5ce7;overflow:hidden;display:block;line-height:0}
@@ -232,7 +232,7 @@ $("create").onclick = async () => {
   try {
     const c = await mkctx(id, key);
     await post(c, { t: "meta", title, n, c: cid, ts: Date.now() });
-  } catch { return toast(tr("fail")); }
+  } catch (e) { console.error("Klink create failed:", e); return toast(tr("fail") + " (" + (/^\d+$/.test(e.message) ? "HTTP " + e.message : "network/CORS") + ")"); }
   saveRooms([{ id, key, title }, ...rooms()]);
   $("cname").value = "";
   location.hash = `r=${id}.${key}`;
