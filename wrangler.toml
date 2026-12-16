@@ -11,5 +11,5 @@ name = "TYPING"
 class_name = "Typing"
 
 [[migrations]]
-tag = "v1"
+tag = "add-typing-1"
 new_sqlite_classes = ["Typing"]
