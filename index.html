@@ -297,8 +297,7 @@ async function askName() {
   });
 }
 $("create").onclick = async () => {
-  const title = $("cname").value.trim(), n = $("yname").value.trim();
-  if (!title || !n) return toast(tr("need"));
+  const title = $("cname").value.trim() || "Klink", n = $("yname").value.trim() || "Klink"; // empty fields default to Klink
   if (!WORKER) return toast(tr("setup"));
   store("klink_name", n);
   const id = rnd(9), key = rnd(16);
