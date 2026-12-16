@@ -4,11 +4,16 @@ compatibility_date = "2024-11-01"
 
 [[kv_namespaces]]
 binding = "KLINK"
-id = "PUT_YOUR_KV_NAMESPACE_ID_HERE"
+id = "ea9f7c6799db45d9975a2bd7bb55ff25"
 
 [[durable_objects.bindings]]
 name = "TYPING"
 class_name = "Typing"
+
+# order matters: v1 is the one already applied on Cloudflare, add-typing-1 comes after it
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
 
 [[migrations]]
 tag = "add-typing-1"
