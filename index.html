@@ -343,10 +343,12 @@ async function sendImage(f) { try { await submit({ t: "img", i: await shrink(f) 
 $("file").onchange = async () => { const f = $("file").files[0]; $("file").value = ""; if (f) sendImage(f); };
 $("txt").addEventListener("paste", e => { const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith("image/")); if (f) { e.preventDefault(); sendImage(f); } });
 $("lb").onclick = () => $("lb").close();
-$("share").onclick = async () => {
-  const url = location.href;
-  if (navigator.share) { try { await navigator.share({ title: "Klink", text: tr("inviteTxt"), url }); return; } catch (e) { if (e.name === "AbortError") return; } }
-  try { await navigator.clipboard.writeText(url); toast(tr("invite")); } catch { prompt(tr("invite"), url); }
+$("share").onclick = () => {
+  const a = document.createElement("a");
+  a.href = "https://wa.me/?text=" + encodeURIComponent(tr("inviteTxt") + "\n" + location.href);
+  a.target = "_blank"; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  toast(tr("invite").split(".").slice(1).join(".").trim() || tr("invite"));
 };
 
 applyLang();
