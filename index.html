@@ -48,10 +48,10 @@ button.alt{background:#fff;color:#6c5ce7;border:2px solid #6c5ce7}
 .brand{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;min-width:0}
 .tag{margin:0;font-weight:800;color:#6c5ce7}
 @media(max-width:600px){.top{flex-wrap:wrap}.tools{order:-1;margin-left:auto}.brand{flex:1 1 100%}}
-#share,#info{width:42px;height:42px;margin:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
-#share[hidden]{display:none}#share{background:#6c5ce7}#share svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#share,#shareMail,#info{width:42px;height:42px;margin:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#share[hidden],#shareMail[hidden]{display:none}#share{background:#25a55a}#shareMail{background:#6c5ce7}#share svg,#shareMail svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #info{background:#8b7cf0;color:#fff;font:700 italic 24px Georgia,serif}
-#share:focus-visible,#info:focus-visible,#uilang:focus-visible{outline:3px solid #4a3bc4;outline-offset:3px}
+#share:focus-visible,#shareMail:focus-visible,#info:focus-visible,#uilang:focus-visible{outline:3px solid #4a3bc4;outline-offset:3px}
 #uilang{width:42px;height:42px;margin:0;padding:0;border-radius:50%;background:#fff;border:2px solid #6c5ce7;overflow:hidden;display:block;line-height:0}
 #uilang svg{width:100%;height:100%;display:block}
 .card{background:#fff;border-radius:20px;padding:20px;border:1px solid #ded9f3}
@@ -96,7 +96,7 @@ dialog li{margin:8px 0}dialog h3{margin:18px 0 6px;color:#4a3bc4;font-size:1.05r
 <body>
 <main>
 <div class="top"><div class="brand"><a class="elx" href="https://easylandx.github.io/" aria-label="EasyLandX"><img src="data:image/jpeg;base64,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" alt="EasyLandX" width="48" height="48"></a><h1><a href="./"><img src="icon-192.png" alt="" width="48" height="48"><b>Klink</b></a></h1><p class="tag" data-ui="tag">Private chats by link</p></div>
-<div class="tools"><button id="share" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button id="info" type="button" aria-haspopup="dialog">i</button><button id="uilang" type="button">ES</button></div></div>
+<div class="tools"><button id="share" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 8.5z"/></svg></button><button id="shareMail" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button><button id="info" type="button" aria-haspopup="dialog">i</button><button id="uilang" type="button">ES</button></div></div>
 
 <div id="warn" class="warn" hidden></div>
 
@@ -142,11 +142,11 @@ en:`<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="t
 const UI = {
 en:{credit:'Made by <a href="https://easylandx.github.io" target="_blank" rel="noopener">easylandx</a>',tag:"Private chats by link",newChat:"New chat",chatName:"Chat name",chatPh:"Family, Friends, Us two…",yourName:"Your name",create:"Create chat",mine:"Your chats",none:"No chats yet. Create one, or open an invite link.",back:"← All chats",msgPh:"Write a message",joinAsk:"What name should people see?",cont:"Continue",close:"Close",
 notfound:"This chat was not found. Check the link.",denied:"This link does not match the chat.",offline:"No connection. Retrying…",fail:"Could not send. Try again.",invite:"Invite link copied. Send it only to people you want in.",inviteTxt:"Join our chat on Klink",
-need:"Enter a chat name and your name.",made:"created the chat",remove:"Remove from list",switchTo:"Cambiar a español",setup:"Setup needed: put your Worker URL in the WORKER constant in this file (see worker.js).",helpT:"How Klink works",
+need:"Enter a chat name and your name.",made:"created the chat",remove:"Remove from list",switchTo:"Cambiar a español",setup:"Setup needed: put your Worker URL in the WORKER constant in this file (see worker.js).",helpT:"How Klink works",waT:"Share via WhatsApp",mailT:"Share via email",mailSub:"Join our chat on Klink",
 help:["Create a chat and send the invite link to the people you authorize, by any means.","Anyone with the full link can read and write. Without the link nobody can get in, so share it only with people you trust.","Messages and photos are encrypted in your browser with a key that lives inside the link. The server never sees it and only stores unreadable data.","Keep the link saved. It is the only way back into a chat, and chats are kept for 90 days.","Works on any phone or computer with a web browser and internet."],whyT:"Why Klink instead of WhatsApp, Messenger or email?",why:["<b>No account, no phone number, no email.</b> Pick a chat name and a first name and you are in. Nobody needs to give you their number or add you as a contact.","<b>Nothing to install.</b> It opens in the browser, so it works for people who do not have (or do not want) WhatsApp or Messenger, on any phone or computer.","<b>You decide exactly who is in.</b> Only people with the link can enter. There are no contact lists, no strangers adding you to groups, and no ads.","<b>Private by design.</b> Messages and photos are encrypted in your browser and the server only stores unreadable data. Messenger and email sit on the provider\u2019s servers in readable form.","<b>Instant and without clutter.</b> A chat is a single link, with none of the subjects, CCs, spam, promotions or reply-all chaos of email, and none of the notification noise of big messaging apps.","<b>Disposable.</b> Chats disappear after 90 days, so nothing piles up in your inbox or on your phone."]},
 es:{credit:'Creado por <a href="https://easylandx.github.io" target="_blank" rel="noopener">easylandx</a>',tag:"Chats privados por enlace",newChat:"Nuevo chat",chatName:"Nombre del chat",chatPh:"Familia, Amigos, Los dos…",yourName:"Tu nombre",create:"Crear chat",mine:"Tus chats",none:"Aún no hay chats. Crea uno o abre un enlace de invitación.",back:"← Todos los chats",msgPh:"Escribe un mensaje",joinAsk:"¿Qué nombre deben ver los demás?",cont:"Continuar",close:"Cerrar",
 notfound:"No se encontró este chat. Revisa el enlace.",denied:"Este enlace no corresponde al chat.",offline:"Sin conexión. Reintentando…",fail:"No se pudo enviar. Inténtalo de nuevo.",invite:"Enlace de invitación copiado. Envíalo solo a quien quieras que entre.",inviteTxt:"Únete a nuestro chat en Klink",
-need:"Escribe el nombre del chat y el tuyo.",made:"creó el chat",remove:"Quitar de la lista",switchTo:"Switch to English",setup:"Falta configurar: pon la URL de tu Worker en la constante WORKER de este archivo (mira worker.js).",helpT:"Cómo funciona Klink",
+need:"Escribe el nombre del chat y el tuyo.",made:"creó el chat",remove:"Quitar de la lista",switchTo:"Switch to English",setup:"Falta configurar: pon la URL de tu Worker en la constante WORKER de este archivo (mira worker.js).",helpT:"Cómo funciona Klink",waT:"Compartir por WhatsApp",mailT:"Compartir por correo",mailSub:"Únete a nuestro chat en Klink",
 help:["Crea un chat y envía el enlace de invitación a las personas que autorices, por el medio que quieras.","Quien tenga el enlace completo puede leer y escribir. Sin el enlace nadie puede entrar, así que compártelo solo con gente de confianza.","Los mensajes y las fotos se cifran en tu navegador con una clave que va dentro del enlace. El servidor nunca la ve y solo guarda datos ilegibles.","Guarda el enlace. Es la única forma de volver a un chat, y los chats se conservan 90 días.","Funciona en cualquier móvil u ordenador con navegador e internet."],whyT:"¿Por qué Klink en lugar de WhatsApp, Messenger o el correo?",why:["<b>Sin cuenta, sin número de teléfono, sin correo.</b> Eliges el nombre del chat y tu nombre y ya estás dentro. Nadie tiene que darte su número ni agregarte como contacto.","<b>Nada que instalar.</b> Se abre en el navegador, así que sirve también a quien no tiene (o no quiere) WhatsApp o Messenger, en cualquier móvil u ordenador.","<b>Tú decides exactamente quién entra.</b> Solo entra quien tenga el enlace. No hay listas de contactos, ni desconocidos que te añadan a grupos, ni anuncios.","<b>Privado por diseño.</b> Los mensajes y las fotos se cifran en tu navegador y el servidor solo guarda datos ilegibles. En Messenger y en el correo, tus mensajes están en los servidores del proveedor y en claro.","<b>Rápido y sin ruido.</b> Un chat es un único enlace, sin asuntos, copias, spam, promociones ni el caos de «responder a todos» del correo, y sin el ruido de notificaciones de las grandes apps.","<b>Desechable.</b> Los chats desaparecen a los 90 días, así que nada se acumula en tu bandeja de entrada ni en tu móvil."]}};
 let lang = store("klink_lang") || (/^es/i.test(navigator.language) ? "es" : "en");
 const tr = k => UI[lang][k];
@@ -191,7 +191,8 @@ function applyLang() {
   $("uilang").title = $("uilang").ariaLabel = tr("switchTo");
   $("helpL").innerHTML = tr("help").map(x => `<li>${x}</li>`).join("");
   $("whyL").innerHTML = tr("why").map(x => `<li>${x}</li>`).join("");
-  $("share").title = $("share").ariaLabel = tr("invite").split(".")[0];
+  $("share").title = $("share").ariaLabel = tr("waT");
+  $("shareMail").title = $("shareMail").ariaLabel = tr("mailT");
   $("txt").placeholder = tr("msgPh");
   if (!WORKER) { $("warn").hidden = false; $("warn").textContent = tr("setup"); }
   drawList();
@@ -289,7 +290,7 @@ async function poll() {
   } catch { if (c === cur) status(tr("offline")); }
   if (c === cur) c.timer = setTimeout(poll, document.hidden ? 20000 : 4000);
 }
-function leave() { if (cur) clearTimeout(cur.timer); cur = null; document.body.classList.remove("inchat"); $("share").hidden = true; document.title = "Klink: private chats by link"; }
+function leave() { if (cur) clearTimeout(cur.timer); cur = null; document.body.classList.remove("inchat"); $("share").hidden = $("shareMail").hidden = true; document.title = "Klink: private chats by link"; }
 async function route() {
   const m = location.hash.match(/^#r=([\w-]{6,32})\.([\w-]{10,64})$/);
   leave();
@@ -303,7 +304,7 @@ async function route() {
   if (location.hash !== `#r=${id}.${key}`) return;
   cur = c; unread = 0;
   $("msgs").innerHTML = ""; $("ctitle").textContent = r.title || "Klink"; status("");
-  document.body.classList.add("inchat"); $("share").hidden = false;
+  document.body.classList.add("inchat"); $("share").hidden = $("shareMail").hidden = false;
   poll();
 }
 addEventListener("hashchange", route);
@@ -343,12 +344,15 @@ async function sendImage(f) { try { await submit({ t: "img", i: await shrink(f) 
 $("file").onchange = async () => { const f = $("file").files[0]; $("file").value = ""; if (f) sendImage(f); };
 $("txt").addEventListener("paste", e => { const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith("image/")); if (f) { e.preventDefault(); sendImage(f); } });
 $("lb").onclick = () => $("lb").close();
+const openLink = href => { const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); };
+const inviteWarn = () => toast(tr("invite").split(".").slice(1).join(".").trim() || tr("invite"));
 $("share").onclick = () => {
-  const a = document.createElement("a");
-  a.href = "https://wa.me/?text=" + encodeURIComponent(tr("inviteTxt") + "\n" + location.href);
-  a.target = "_blank"; a.rel = "noopener";
-  document.body.appendChild(a); a.click(); a.remove();
-  toast(tr("invite").split(".").slice(1).join(".").trim() || tr("invite"));
+  openLink("https://wa.me/?text=" + encodeURIComponent(tr("inviteTxt") + "\n" + location.href));
+  inviteWarn();
+};
+$("shareMail").onclick = () => {
+  openLink("mailto:?subject=" + encodeURIComponent(tr("mailSub")) + "&body=" + encodeURIComponent(tr("inviteTxt") + ":\n\n" + location.href));
+  inviteWarn();
 };
 
 applyLang();
